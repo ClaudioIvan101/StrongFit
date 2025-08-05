@@ -23,14 +23,20 @@ public class MembresiaServiceImpl implements IMembresiaService {
     }
 
     @Override
-    public void crearMembresia(Membresia membresia) {
-           membresiaRepository.save(membresia);
+    public Membresia crearMembresia(Membresia membresia) {
+           return membresiaRepository.save(membresia);
     }
 
     @Override
     public List<Membresia> obtenerTodas() {
         return membresiaRepository.findAll();
     }
+
+    @Transactional
+    public List<Membresia> obtenerActivas() {
+        return membresiaRepository.findByActivoTrue();
+    }
+
 
     @Override
     public Optional<Membresia> buscarPorNombre(String nombre) {
@@ -57,13 +63,13 @@ public class MembresiaServiceImpl implements IMembresiaService {
     }
 
     @Override
-    public void actualizar(Membresia membresia) {
+    public Membresia actualizar(Membresia membresia) {
         Optional<Membresia> existente = membresiaRepository.findById(membresia.getId());
         if (existente.isPresent()) {
             Membresia m = existente.get();
             m.setNombre(membresia.getNombre());
             m.setPrecio(membresia.getPrecio());
-            membresiaRepository.save(m);
+            return membresiaRepository.save(m);
         } else {
             throw new RuntimeException("Membresía no encontrada con ID: " + membresia.getId());
         }

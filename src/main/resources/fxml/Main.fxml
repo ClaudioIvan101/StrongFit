@@ -47,7 +47,7 @@
                         <Insets top="3" />
                     </VBox.margin>
                 </Button>
-                <Button fx:id="btnListarSocios" onAction="#mostrarSocios" text="Listar">
+                <Button fx:id="btnListarSocios" onAction="#mostrarSocios" text="Socios Activos">
                     <VBox.margin>
                         <Insets top="3" />
                     </VBox.margin>
@@ -109,6 +109,18 @@
                 </graphic>
             </Button>
             <Button fx:id="Estadisticas" text="Estadisticas">
+                <VBox.margin>
+                    <Insets top="10" />
+                </VBox.margin>
+                <graphic>
+                    <ImageView fitHeight="33.0" fitWidth="22.0" preserveRatio="true">
+                        <image>
+                            <Image url="@/img/iconPerson.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+            <Button fx:id="Horarios" onAction="#mostrarHorarios" text="Horarios">
                 <VBox.margin>
                     <Insets top="10" />
                 </VBox.margin>

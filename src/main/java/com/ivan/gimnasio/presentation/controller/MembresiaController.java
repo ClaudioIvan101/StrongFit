@@ -1,7 +1,6 @@
 package com.ivan.gimnasio.presentation.controller;
 import com.ivan.gimnasio.config.app.SpringFXMLLoader;
 import com.ivan.gimnasio.persistence.entity.Membresia;
-import com.ivan.gimnasio.persistence.entity.Socio;
 import com.ivan.gimnasio.service.interfaces.IMembresiaService;
 import com.ivan.gimnasio.ui.ControllerUI;
 import com.ivan.gimnasio.util.AlertaUtil;
@@ -23,7 +22,7 @@ import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import javafx.event.ActionEvent;
-
+import javafx.scene.control.SpinnerValueFactory;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
@@ -47,15 +46,22 @@ public class MembresiaController {
     @FXML
     private TableColumn<Membresia, Void> colAcciones;
     @FXML
+    private TableColumn<Membresia, Void> colVerHorarios;
+    @FXML
     private VBox panelCrearMembresia;
 
     @FXML
     private TextField txtNombreMembresia;
-
+    @FXML private Button btnConfigurar;
     @FXML
     private TextField txtPrecioMembresia;
    @FXML
    private Label lblTituloPanelMembresia;
+   @FXML
+   private ComboBox<String> comboTipo;
+    @FXML
+    private Spinner<Integer> spinnerCantidadMaxima;
+
    AlertaUtil alertaUtil;
     @Autowired
     private SpringFXMLLoader springFXMLLoader;
@@ -63,18 +69,20 @@ public class MembresiaController {
     private ControllerUI controllerUI;
     @Autowired
     private IMembresiaService membresiaService;
+
     public void setMembresiaService(IMembresiaService service) {
         this.membresiaService = service;
     }
     public void setControllerUI(ControllerUI controllerUI) {
         this.controllerUI = controllerUI;
     }
+    private Membresia membresia;
     private Membresia membresiaEnEdicion = null;
     @FXML
     public void initialize() {
+        comboTipo.getItems().addAll("Mensual", "Anual");
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
-
         colAcciones.setCellFactory(col -> new TableCell<>() {
             private final Button btnModificar = new Button("Modificar");
             private final Button btnListarMiembros = new Button("Miembros");
@@ -111,6 +119,7 @@ public class MembresiaController {
                     lblTituloPanelMembresia.setText("Actualizar Membresia");
                     panelCrearMembresia.setVisible(true);
                     panelCrearMembresia.setManaged(true);
+                    btnConfigurar.setVisible(true);
                 });
 
 
@@ -135,7 +144,6 @@ public class MembresiaController {
                         cargarMembresias();
                     }
                 });
-
             }
 
             @Override
@@ -148,7 +156,28 @@ public class MembresiaController {
                 }
             }
         });
+        colVerHorarios.setCellFactory(col -> new TableCell<>() {
+            private final Button btnVer = new Button("Ver horarios");
+            {
+                btnVer.setOnAction(e -> {
+                    Membresia m = getTableView().getItems().get(getIndex());
+                    abrirVistaHorarios(m);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(btnVer);
+                }
+            }
+        });
+
         cargarMembresias();
+        spinnerCantidadMaxima.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100, 10));
     }
 
     public void cargarMembresias(){
@@ -186,27 +215,27 @@ public class MembresiaController {
     void guardarMembresia(ActionEvent event) {
         String nombre = txtNombreMembresia.getText();
         String precioTexto = txtPrecioMembresia.getText();
-
+        int maxSocios = spinnerCantidadMaxima.getValue();
         if (nombre.isEmpty() || precioTexto.isEmpty()) return;
 
         try {
             double precio = Double.parseDouble(precioTexto);
 
             if (membresiaEnEdicion == null) {
-                // Crear nueva
                 if(alertaUtil.confirmar("Confirmar creación", "¿Estás seguro de que quieres crear una nueva membresía?")) {
                     Membresia nuevaMembresia = new Membresia();
                     nuevaMembresia.setNombre(nombre);
                     nuevaMembresia.setPrecio(precio);
+                    nuevaMembresia.setCantidadMaxima(maxSocios);
                     nuevaMembresia.setFechaCreacion(LocalDate.now());
-                    membresiaService.crearMembresia(nuevaMembresia);
+                    membresiaEnEdicion = membresiaService.crearMembresia(nuevaMembresia);
+                    abrirVistaHorarios(membresiaEnEdicion);
                 }
             } else {
-                // Actualizar
                 if(alertaUtil.confirmar("Confirmar actualización", "¿Estás seguro de que quieres actualizar la membresía?")) {
                     membresiaEnEdicion.setNombre(nombre);
                     membresiaEnEdicion.setPrecio(precio);
-                    membresiaService.actualizar(membresiaEnEdicion);
+                    membresiaEnEdicion = membresiaService.actualizar(membresiaEnEdicion);
                 }
                 membresiaEnEdicion = null;
             }
@@ -217,6 +246,7 @@ public class MembresiaController {
             System.out.println("Precio inválido");
         }
     }
+
     @FXML
     private void abrirSociosDeMembresia(Membresia membresia) throws IOException {
         FXMLLoader loader = springFXMLLoader.load("/fxml/ListarSocios.fxml");
@@ -231,6 +261,22 @@ public class MembresiaController {
         nuevoStage.setTitle("Socios de Membresía: " + membresia.getNombre());
         nuevoStage.initModality(Modality.APPLICATION_MODAL); // Bloquea la ventana anterior
         nuevoStage.show();
+    }
+    @FXML
+    void abrirVistaHorarios(Membresia membresia) {
+        controllerUI.cargarEnPanelEmergente("ListarHorariosDeMembresia.fxml", controller -> {
+            HorarioMembresiaController horariosController = (HorarioMembresiaController) controller;
+            horariosController.setMembresia(membresia);
+            horariosController.setMainController(controllerUI);
+        });
+    }
+    @FXML
+    void abrirConfiguracionHorarios() {
+        controllerUI.cargarEnPanelEmergente("ListarHorariosDeMembresia.fxml", controller -> {
+            HorarioMembresiaController horariosController = (HorarioMembresiaController) controller;
+            horariosController.setMembresia(membresia);
+            horariosController.setMainController(controllerUI);
+        });
     }
     @FXML
     void mostrarVistaAnterior(ActionEvent event) {

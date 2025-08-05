@@ -1,5 +1,6 @@
 package com.ivan.gimnasio.persistence.entity;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Where;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -8,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
+@Where(clause = "activo = true")
 public class Membresia {
 
     public Set<Socio> getSocios() {
@@ -35,7 +37,35 @@ public class Membresia {
     @Column(nullable = false)
     private boolean activo = true;
     private int limiteSemanal;
+    private String tipo; // mensual, anual, etc.
+    private Integer cantidadMaxima; // null si es ilimitada
 
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public Integer getCantidadMaxima() {
+        return cantidadMaxima;
+    }
+
+    public void setCantidadMaxima(Integer cantidadMaxima) {
+        this.cantidadMaxima = cantidadMaxima;
+    }
+
+    public List<Horario> getHorarios() {
+        return horarios;
+    }
+
+    public void setHorarios(List<Horario> horarios) {
+        this.horarios = horarios;
+    }
+
+    @OneToMany(mappedBy = "membresia", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Horario> horarios = new ArrayList<>();
     public int getLimiteSemanal() {
         return limiteSemanal;
     }

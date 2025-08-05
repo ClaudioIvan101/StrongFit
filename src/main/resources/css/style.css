@@ -67,45 +67,46 @@
 
 /* TableView coherente */
 .table-view {
-    -fx-background-color: transparent;
-    -fx-border-color: #2A2A3D;
-    -fx-border-radius: 10;
+    -fx-background-color: #F4F4F6;
+    -fx-border-color: #CCCCCC;
+    -fx-border-radius: 8;
     -fx-padding: 5;
     -fx-table-cell-border-color: transparent;
     -fx-font-size: 13px;
-    -fx-text-fill: #DADADA;
+    -fx-text-fill: #333333;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #2E2E3E;
-    -fx-border-radius: 10 10 0 0;
+    -fx-background-color: #E0E0E5;
+    -fx-border-radius: 8 8 0 0;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: #CCCCCC;
+    -fx-text-fill: #555555;
     -fx-font-weight: bold;
     -fx-font-size: 12px;
 }
 
 .table-view .table-cell {
-    -fx-background-color: #0C161E;
-    -fx-text-fill: #DADADA;
+    -fx-background-color: #FAFAFA;
+    -fx-text-fill: #333333;
     -fx-padding: 6 10;
 }
 
 .table-view .table-row-cell {
     -fx-background-color: transparent;
-    -fx-border-color: transparent transparent #3A3A50 transparent;
+    -fx-border-color: transparent transparent #DDDDDD transparent;
 }
 
 .table-view .table-row-cell:hover {
-    -fx-background-color: #3B3B4D;
+    -fx-background-color: #EEEEF2;
 }
 
 .table-view .table-row-cell:filled:selected {
-    -fx-background-color: #388E3C;
-    -fx-text-fill: white;
+    -fx-background-color: #B0D8B0;
+    -fx-text-fill: #1E1E1E;
 }
+
 
 /* Estilo de card general */
 .card {

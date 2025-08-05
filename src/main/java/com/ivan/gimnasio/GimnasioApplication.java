@@ -26,7 +26,7 @@ fxml.setControllerFactory(context::getBean);
 Parent root = fxml.load();
 var scene = new Scene(root);
 		scene.getStylesheets().add(getClass().getResource("/css/Main.css").toExternalForm());
-String titulo = context.getBean("titulo", String.class);
+String titulo = "Strong Fit";
 stage.setScene(scene);
 stage.setTitle(titulo);
 stage.show();

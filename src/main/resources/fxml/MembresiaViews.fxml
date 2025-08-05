@@ -9,23 +9,29 @@
 
 <?import javafx.scene.control.TextField?>
 <?import java.net.URL?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.ComboBox?>
 <VBox xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ivan.gimnasio.presentation.controller.MembresiaController">
     <stylesheets>
         <URL value="@/css/style.css" />
     </stylesheets>
     <!-- Barra superior -->
     <HBox alignment="CENTER_LEFT" spacing="10">
-        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-background-position: absolute;" text="Membresías" />
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Membresías" />
         <Button fx:id="btnCrearMembresia" style="-fx-label-padding: 3px;" text="Crear nueva membresía" onAction="#mostrarPanelCrearMembresia" />
         <Button fx:id="btnVolverAtras" text="Volver Atras" onAction="#mostrarVistaAnterior" />
     </HBox>
-
     <!-- Tabla de membresías -->
     <TableView fx:id="tablaMembresias" styleClass="table-view" prefHeight="400">
         <columns>
             <TableColumn fx:id="colNombre" prefWidth="200" text="Nombre" />
+            <TableColumn fx:id="colInstructor" prefWidth="200" text="Instructores"/>
+            <TableColumn fx:id="colTipo" prefWidth="200" text="Tipo" />
+            <TableColumn fx:id="colDias" prefWidth="200" text="Dias" />
+            <TableColumn fx:id="colCantidadDeSocios" prefWidth="200" text="Cantidad"/>
+            <TableColumn fx:id="colVerHorarios" prefWidth="200" text="Horarios"/>
             <TableColumn fx:id="colPrecio" prefWidth="100" text="Precio" />
-            <TableColumn fx:id="colAcciones" prefWidth="300" text="Acciones" />
+            <TableColumn fx:id="colAcciones" prefWidth="300" text="Acciones"/>
         </columns>
     </TableView>
     <VBox fx:id="panelCrearMembresia" spacing="10" alignment="CENTER_LEFT"
@@ -40,7 +46,10 @@
         <HBox spacing="10">
             <Button  text="Guardar" onAction="#guardarMembresia"/>
             <Button text="Cancelar" onAction="#cancelarCrearMembresia"/>
+            <ComboBox fx:id="comboTipo" promptText="Tipo de membresía"/>
+            <ComboBox fx:id="comboInstructor" promptText="Instructor asignado"/>
+            <Spinner fx:id="spinnerCantidadMaxima" promptText="Máximo de socios"/>
+            <Button fx:id="btnConfigurar" text="Configurar horarios" onAction="#abrirConfiguracionHorarios" visible="false"/>
         </HBox>
     </VBox>
-
 </VBox>

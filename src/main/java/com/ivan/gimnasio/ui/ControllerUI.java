@@ -132,6 +132,7 @@ public class ControllerUI {
                 }
             }
         });
+
     }
     @FXML
     void buscarSocioPorDni(ActionEvent event) {
@@ -189,6 +190,11 @@ public class ControllerUI {
             ListarAsistenciasController listarController = (ListarAsistenciasController) controller;
             listarController.setMainController(this);
         });
+    }
+    @FXML
+    void mostrarHorarios(ActionEvent event) throws IOException {
+        // Abre la ventana de listado de socios en una nueva Stage
+        cargarEnPanelEmergente("ListarMembresiasConHorarios.fxml",null);
     }
     @FXML
     void buscarSocioPorFicha(ActionEvent event) throws IOException {
@@ -376,7 +382,6 @@ public class ControllerUI {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/" + fxml));
             loader.setControllerFactory(context::getBean);
             Parent root = loader.load();
-
             Object controller = loader.getController();
             if (configurador != null) {
                 configurador.accept(controller);
@@ -412,8 +417,4 @@ public class ControllerUI {
     //              BEAN SPRING DE PRUEBA                  ///
     //////////////////////////////////////////////////////////
 
-    @Bean
-    String titulo() {
-        return "StrongFit";
-    }
 }
