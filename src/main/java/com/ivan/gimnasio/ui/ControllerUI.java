@@ -194,7 +194,7 @@ public class ControllerUI {
     @FXML
     void mostrarHorarios(ActionEvent event) throws IOException {
         // Abre la ventana de listado de socios en una nueva Stage
-        cargarEnPanelEmergente("ListarMembresiasConHorarios.fxml",null);
+        cargarEnPanelEmergente("ListarHorariosDeMembresia.fxml",null);
     }
     @FXML
     void buscarSocioPorFicha(ActionEvent event) throws IOException {
