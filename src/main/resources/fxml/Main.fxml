@@ -90,7 +90,7 @@
                 <graphic>
                     <ImageView fitHeight="33.0" fitWidth="22.0" preserveRatio="true">
                         <image>
-                            <Image url="@/img/iconPerson.png" />
+                            <Image url="@/img/iconMembresia.png" />
                         </image>
                     </ImageView>
                 </graphic>
@@ -115,11 +115,22 @@
                 <graphic>
                     <ImageView fitHeight="33.0" fitWidth="22.0" preserveRatio="true">
                         <image>
-                            <Image url="@/img/iconPerson.png" />
+                            <Image url="@/img/iconEstadistica.png" />
                         </image>
                     </ImageView>
                 </graphic>
-            </Button>
+            </Button><Button fx:id="Caja" text="Caja">
+            <VBox.margin>
+                <Insets top="10" />
+            </VBox.margin>
+            <graphic>
+                <ImageView fitHeight="33.0" fitWidth="22.0" preserveRatio="true">
+                    <image>
+                        <Image url="@/img/iconCaja.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
         </VBox>
     </left>
 

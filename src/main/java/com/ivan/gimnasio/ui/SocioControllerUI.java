@@ -4,6 +4,7 @@ import com.ivan.gimnasio.config.app.SpringFXMLLoader;
 import com.ivan.gimnasio.persistence.entity.Membresia;
 import com.ivan.gimnasio.persistence.entity.Socio;
 import com.ivan.gimnasio.persistence.repository.SocioRepository;
+import com.ivan.gimnasio.presentation.controller.RegistrarCobroController;
 import com.ivan.gimnasio.presentation.controller.SocioCardController;
 import com.ivan.gimnasio.service.interfaces.IMembresiaService;
 import com.ivan.gimnasio.service.interfaces.ISocioService;
@@ -126,22 +127,37 @@ public class SocioControllerUI {
                 stage.showAndWait();;
             }
             } else {
-            if(alertaUtil.confirmar("Registrar socio", "¿Estás seguro de que deseas registrar al socio?")) {
-                Socio socio = new Socio();
-                socio.setNombre(name);
-                socio.setApellido(username);
-                socio.setDni(dni);
-                socio.setEmail(email);
-                socio.setTelefono(phone);
-                socio.setFechaInscripcion(date);
-                Socio socioGuardado = socioService.registrarSocio(socio);
+            if (alertaUtil.confirmar("Registrar socio", "¿Deseás registrar el cobro inicial?")) {
+                // ⚡ No guardo todavía en DB
+                Socio socioTemp = new Socio();
+                socioTemp.setNombre(name);
+                socioTemp.setApellido(username);
+                socioTemp.setDni(dni);
+                socioTemp.setEmail(email);
+                socioTemp.setTelefono(phone);
+                socioTemp.setFechaInscripcion(date);
+
                 ObservableList<Membresia> membresiasSeleccionadas = listViewMembresias.getSelectionModel().getSelectedItems();
-                List<Long> idsMembresias = membresiasSeleccionadas.stream()
-                        .map(Membresia::getId).collect(Collectors.toList());
-                socioService.asignarMembresiasASocio(socioGuardado.getId(), idsMembresias);
-                alertaUtil.mostrarInfo("Socio registrado con éxito.");
-                controllerUI.volverAVistaAnterior();
+                if (membresiasSeleccionadas.isEmpty()) {
+                    alertaUtil.mostrarError("Debes seleccionar al menos una membresía.");
+                    return;
+                }
+                Membresia membresiaSeleccionada = membresiasSeleccionadas.get(0); // suponiendo una sola
+
+                // 🚀 Redirigir a la vista Cobro, pasando socio y membresía
+                FXMLLoader loader = springFXMLLoader.load("/fxml/RegistrarCobro.fxml");
+                Parent root = loader.load();
+
+                RegistrarCobroController cobroController = loader.getController();
+                cobroController.setDatosPreRegistro(socioTemp, membresiaSeleccionada);
+
+                Stage stage = new Stage();
+                stage.setScene(new Scene(root));
+                stage.setTitle("Registrar Cobro");
+                stage.initModality(Modality.APPLICATION_MODAL);
+                stage.showAndWait();
             }
+
         }
     }
     @FXML
